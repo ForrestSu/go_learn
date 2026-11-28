@@ -61,13 +61,17 @@ func (s State) GoString() string {
 }
 
 type Battery struct {
-	CurrentCapacity int
-	MaxCapacity     int
-	DesignCapacity  int
-	State           State
-	ChargeRate      float64
-	Voltage         float64
-	CycleCount      int // 循环次数
+	CurrentCapacity int // 当前剩余电量 (百分比)
+	MaxCapacity     int // 电池健康 (百分比)
+	// 电池容量
+	DesignCapacity     int // 设计容量
+	FullChargeCapacity int // 充满容量
+	// 状态
+	State      State   // 当前状态
+	Voltage    float64 // 电压
+	CycleCount int     // 循环次数
+
+	Summary string // 摘要信息
 }
 
 // GetAll returns information about all batteries in the system.
