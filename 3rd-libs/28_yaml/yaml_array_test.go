@@ -14,9 +14,11 @@ str_list: [1,
   2, 3
   ]
 multi_str: 
- - x1
- - y1
- - z1
+  - x1
+  - y1
+  # 行注释
+  - z1 # 尾部注释
+
 `
 
 type dataMode struct {
